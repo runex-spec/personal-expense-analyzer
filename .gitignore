@@ -1,5 +1,7 @@
 ﻿# Visual Studio
 .vs/
+ExpenserAnalyzer.sln
+Project1/
 
 # Build output
 Debug/
