@@ -83,13 +83,13 @@ int main(void) {
 //
 //메인 제어 및 UI 입출력 기능
 void printMainMenu(void) {
-    printf("\n===== 가계부 =====\n");
+    printf("\n\n========= 가계부 =========\n");
     printf("1. 거래 추가\n");
     printf("2. 전체 조회\n");
     printf("3. 거래 수정\n");
     printf("4. 거래 삭제\n");
     printf("0. 종료\n");
-    printf("==================\n");
+    printf("--------------------------\n");
 }
 
 int getValidIntInput(const char* prompt, int min, int max) {
@@ -160,7 +160,7 @@ int addRecord(Record records[], int* count, int maxCount) {
         return 0;
     }
 
-    printf("\n===== 거래 내역 추가 =====\n");
+    printf("\n+++++++ 거래 내역 추가 +++++++\n");
 
     //날짜 입력 및 검증
     while (1) {
@@ -228,22 +228,22 @@ int addRecord(Record records[], int* count, int maxCount) {
 }
 
 void viewAllRecords(const Record records[], int count) {
-    printf("\n===== 전체 거래 내역 =====\n");
 
+    printf("\n============================ 전체 거래 내역 ============================\n");
     if (count == 0) {
         printf("등록된 내역이 없습니다.\n");
         return;
     }
 
     printf("%-5s %-12s %-8s %-15s %-12s %s\n", "번호", "날짜", "구분", "카테고리", "금액", "메모");
-    printf("-----------------------------------------------------------------------\n");
+    printf("------------------------------------------------------------------------\n");
 
     int i;
     for (i = 0; i < count; i++) {
         printf("%-5d %-12s %-8s %-15s %-12d %s\n", i + 1, records[i].date, records[i].type == INCOME ? "수입" : "지출", records[i].category, records[i].amount, strlen(records[i].memo) > 0 ? records[i].memo : "-");
     }
 
-    printf("-----------------------------------------------------------------------\n");
+    printf("------------------------------------------------------------------------\n");
     printf("총 %d건\n", count);
 }
 
