@@ -1,4 +1,4 @@
-#include "../Project1/record.h"
+#include "record.h"
 
 //소비 패턴 분석 및 예산 진단 기능
 long calculateTotalByType(const Record records[], int count, int type) {

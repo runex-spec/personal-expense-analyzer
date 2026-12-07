@@ -1,5 +1,4 @@
-#include <cstdio>
-#include "../Project1/record.h"
+#include "record.h"
 
 //가계부 내역 관리 (CRUD) 기능 
 int addRecord(Record records[], int* count, int maxCount) {

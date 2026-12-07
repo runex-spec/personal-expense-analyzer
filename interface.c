@@ -1,5 +1,4 @@
-#include <cstdio>
-#include "../Project1/record.h"
+#include "record.h"
 
 //메인 제어 및 UI 입출력 기능
 void printMainMenu(void) {
