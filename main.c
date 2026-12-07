@@ -1,0 +1,66 @@
+﻿#include "../Project1/record.h"
+
+int main(void) {
+    Record records[MAX_RECORDS] = { 0 };
+    int recordCount = 0;
+    int menu, monthlyBudget = 1000000;
+
+    while(1) {
+        printMainMenu();
+        menu = getValidIntInput("선택: ", MENU_EXIT, MUNU_BUDGET);
+
+        int index, searchCode;
+        switch (menu) {
+        case MENU_ADD:
+            if (addRecord(records, &recordCount, MAX_RECORDS)) {
+                printf("추가 완료\n");
+            }
+            break;
+        case MENU_VIEW:
+            viewAllRecords(records, recordCount);
+            break;
+        case MENU_UPDATE:
+            viewAllRecords(records, recordCount);
+
+            if (recordCount == 0)
+                break;
+
+            index = getValidIntInput("수정할 거래 번호: ", 1, recordCount) - 1;
+            updateRecord(records, recordCount, index);
+            break;
+        case MENU_DELETE:
+            viewAllRecords(records, recordCount);
+
+            if (recordCount == 0)
+                break;
+
+            index = getValidIntInput("삭제할 거래 번호: ", 1, recordCount) - 1;
+            deleteRecord(records, &recordCount, index);
+            break;
+        case MENU_SEARCH: 
+            searchCode = getValidIntInput("조회할 카테고리 선택(수입 1, 지출 2) :", 1, 2);
+            searchRecordsByCategory(records, recordCount, searchCode);
+            break;
+        case MENU_ANALYSIS: {
+            long totalExpense;
+
+            totalExpense = calculateTotalByType(records, recordCount, EXPENSE);
+
+            analyzeCategorySpending(records, recordCount, totalExpense);
+            checkBudgetStatus(totalExpense, monthlyBudget);
+            break;
+        }
+
+        case MENU_SORT:
+            sortRecordsByAmountDesc(records, recordCount);
+            viewAllRecords(records, recordCount);
+            break;
+        case MUNU_BUDGET:
+            monthlyBudget = getValidIntInput("이번 달 예산을 입력하세요: ", 0, 100000000);
+            break;
+        case MENU_EXIT:
+            printf("프로그램 종료합니다.\n");
+            return 0;
+        }
+    }
+}
