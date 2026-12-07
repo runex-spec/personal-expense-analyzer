@@ -1,9 +1,24 @@
-﻿#include "../Project1/record.h"
+﻿#include "record.h"
 
 int main(void) {
+    //파일 문자열 인코딩
+    //SetConsoleOutputCP(CP_UTF8);
+    //SetConsoleCP(CP_UTF8);
+
     Record records[MAX_RECORDS] = { 0 };
     int recordCount = 0;
     int menu, monthlyBudget = 1000000;
+    int loadedCount;
+
+    loadedCount = loadRecordsFromFile("test_records.txt", records, MAX_RECORDS, &monthlyBudget);
+
+    if (loadedCount >= 0) {
+        recordCount = loadedCount;
+        printf("데이터 불러오기 완료 (%d건)\n", recordCount);
+    }
+    else {
+        printf("데이터 불러오기 실패\n");
+    }
 
     while(1) {
         printMainMenu();
@@ -59,6 +74,13 @@ int main(void) {
             monthlyBudget = getValidIntInput("이번 달 예산을 입력하세요: ", 0, 100000000);
             break;
         case MENU_EXIT:
+            if (saveRecordsToFile("save_records.txt", records, recordCount, monthlyBudget)) {
+                printf("데이터 저장 완료\n");
+            }
+            else {
+                printf("데이터 저장 실패\n");
+            }
+
             printf("프로그램 종료합니다.\n");
             return 0;
         }
