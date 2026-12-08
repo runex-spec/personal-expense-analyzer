@@ -143,7 +143,7 @@ int loadRecordsFromFile(const char* filename, Record records[], int maxCount, lo
         }
     }
 
-    // 거래 내역 읽기
+    //// 거래 내역 읽기
     for (i = 0; i < count; i++) {
         // 날짜
         if (!readLine(fp, buffer, sizeof(buffer)) || strlen(buffer) >= sizeof(tempRecords[i].date)) {

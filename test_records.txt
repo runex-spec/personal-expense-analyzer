@@ -1,27 +1,52 @@
 1000000
-5
+10
 2026-12-01
 1
-용돈
+Allowance
 500000
-부모님 용돈
+Allowance from parents
 2026-12-02
 2
-식비
+Food
 12000
-점심 식사
+Lunch
 2026-12-03
 2
-교통비
+Transportation
 4500
-버스 및 지하철
+Bus and subway
 2026-12-04
 2
-카페
+Cafe
 8000
-아메리카노
+Americano
 2026-12-05
 1
-아르바이트
+Part-time Job
 350000
-주말 아르바이트 급여
+Weekend part-time salary
+2026-12-06
+2
+Shopping
+85000
+Clothes
+2026-12-07
+2
+Food
+25000
+Dinner with friends
+2026-12-08
+2
+Transportation
+3000
+Bus fare
+2026-12-09
+2
+Entertainment
+30000
+Movie ticket
+2026-12-10
+2
+Cafe
+6500
+Coffee and dessert
