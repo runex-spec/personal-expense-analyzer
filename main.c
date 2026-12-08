@@ -1,10 +1,6 @@
 ﻿#include "record.h"
 
 int main(void) {
-    //파일 문자열 인코딩
-    //SetConsoleOutputCP(CP_UTF8);
-    //SetConsoleCP(CP_UTF8);
-
     Record records[MAX_RECORDS] = { 0 };
     int recordCount = 0;
     int menu, monthlyBudget = 1000000;
@@ -40,7 +36,7 @@ int main(void) {
             if (recordCount == 0)
                 break;
 
-            index = getValidIntInput("수정할 거래 번호: ", 1, recordCount) - 1;
+            index = getValidIntInput("\n\n수정할 거래 번호: ", 1, recordCount) - 1;
             updateRecord(records, recordCount, index);
             break;
         case MENU_DELETE:
@@ -53,7 +49,7 @@ int main(void) {
             deleteRecord(records, &recordCount, index);
             break;
         case MENU_SEARCH: 
-            searchCode = getValidIntInput("조회할 카테고리 선택(수입 1, 지출 2) :", 1, 2);
+            searchCode = getValidIntInput("\n\n조회할 카테고리 선택(수입 1, 지출 2): ", 1, 2);
             searchRecordsByCategory(records, recordCount, searchCode);
             break;
         case MENU_ANALYSIS: {

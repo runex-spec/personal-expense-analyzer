@@ -2,7 +2,7 @@
 
 //메인 제어 및 UI 입출력 기능
 void printMainMenu(void) {
-    printf("\n\n========= 가계부 =========\n");
+    printf("\n\n\n\n========= 가계부 =========\n");
     printf("1. 거래 추가\n");
     printf("2. 전체 조회\n");
     printf("3. 거래 수정\n");
@@ -17,7 +17,7 @@ void printMainMenu(void) {
 
 int getValidIntInput(const char* prompt, int min, int max) {
     char buf[100];
-    char extra;
+    char* end;
     int value;
 
     for (;;) {
@@ -28,18 +28,32 @@ int getValidIntInput(const char* prompt, int min, int max) {
             exit(1);
         }
 
-        // 숫자 뒤에 다른 문자가 붙어 있으면 실패 (1개만 읽혀야함)
-        if (sscanf(buf, "%d %c", &value, &extra) != 1) {
+        value = strtol(buf, &end, 10);
+
+        // 숫자가 입력되지 않은 경우
+        if (buf == end) {
             printf("숫자를 입력해 주세요.\n");
             continue;
         }
 
+        // 숫자 뒤에 공백 이외의 문자가 있는 경우
+        while (*end == ' ' || *end == '\t' ||
+            *end == '\n' || *end == '\r') {
+            end++;
+        }
+
+        if (*end != '\0') {
+            printf("숫자만 입력해 주세요.\n");
+            continue;
+        }
+
+        // 입력 범위 검사
         if (value < min || value > max) {
             printf("%d ~ %d 사이로 입력해 주세요.\n", min, max);
             continue;
         }
 
-        return value;
+        return (int)value;
     }
 }
 

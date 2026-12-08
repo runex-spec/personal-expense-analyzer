@@ -31,7 +31,7 @@ void analyzeCategorySpending(const Record records[], int count, long totalExpens
         return;
     }
 
-    printf("%-15s %-8s %-3s\t%s\n", "카테고리", "금액", "지출 비율", "그래프");
+    printf("%-20s %-8s%-3s\t  %s\n", "카테고리", "금액", "지출 비율", "그래프");
     printf("------------------------------------------------------------------------\n");
 
     //각 카테고리별 지출 금액 계산
@@ -74,7 +74,7 @@ void analyzeCategorySpending(const Record records[], int count, long totalExpens
         //막대 그래프 길이 계산 (2%당 별표 1개)
         barLength = (int)(percentage / 2);
 
-        printf("%-10s %9ld\t (%5.1f%%)\t", records[i].category, categoryTotal, percentage);
+        printf("%-15s %9ld    (%5.1f%%)\t  ", records[i].category, categoryTotal, percentage);
 
         //텍스트 막대 그래프 출력
         for (int j = 0; j < barLength; j++) {
@@ -130,8 +130,8 @@ void checkBudgetStatus(long totalExpense, long monthlyBudget) {
     percentage = (double)totalExpense / monthlyBudget * 100;
     remainingBudget = monthlyBudget - totalExpense;
 
-    printf("  월   예산: %-8ld원\n", monthlyBudget);
-    printf("현재   지출: %-8ld원\n", totalExpense);
+    printf("월   예  산: %-8ld원\n", monthlyBudget);
+    printf("현재 지  출: %-8ld원\n", totalExpense);
     printf("예산 사용률: %-8.1f%%\n", percentage);
 
     //예산 사용 상태 진단
